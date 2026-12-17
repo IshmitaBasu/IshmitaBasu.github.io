@@ -211,6 +211,9 @@ img,svg { display:block; max-width:100%; }
 .art-retail { background:radial-gradient(ellipse at 70% 10%,#ce9d8e,#ad6e70 50%,#614d65); }
 .art-energy { background:radial-gradient(ellipse at 70% 50%,#4477a5,#294a75 55%,#1d315c); }
 .art-fairwork { background:radial-gradient(ellipse at 66% 24%,#4a908f,#245778 54%,#172b4b); }
+.art-passiq { background:radial-gradient(ellipse at 60% 35%,#347b65,#14483d 58%,#102f2b); }
+.passiq-graphic { position:absolute; inset:48px 50px 45px; z-index:1; }
+.passiq-graphic svg { width:100%; height:100%; }
 .art-swarm { background:radial-gradient(ellipse at 54% 47%,#746aa7,#474268 55%,#2d2947); }
 .art-whisper { background:radial-gradient(ellipse at 55% 60%,#a26081,#6d3c69 60%,#482a5c); }
 .art-bundestag { background:radial-gradient(ellipse at 65% 25%,#5c8b91,#3a6274 58%,#274654); }
@@ -650,8 +653,8 @@ img,svg { display:block; max-width:100%; }
     </div></section>
 
     <section class="section work-section" id="work"><div class="shell">
-      <div class="work-intro"><div class="section-heading reveal"><div class="section-kicker"><span class="kicker-index">02</span><span class="kicker-line"></span>SELECTED PROJECTS</div><h2>A few things I've <em>built and explored.</em></h2><p>Seven selected projects spanning geospatial data engineering, evidence-focused analytics, tested BI models, fraud-detection MLOps and collaborative AI research. Open a card to see the methods, results and limitations.</p></div><a href="https://github.com/IshmitaBasu" target="_blank" rel="noopener noreferrer" class="inline-link work-github">More on GitHub ↗</a></div>
-      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects"><button class="filter-button active" data-filter="all" aria-pressed="true">All projects <span class="filter-count">07</span></button><button class="filter-button" data-filter="analytics" aria-pressed="false">Analytics & BI</button><button class="filter-button" data-filter="mlops" aria-pressed="false">ML & MLOps</button><button class="filter-button" data-filter="ai" aria-pressed="false">AI & Products</button></div>
+      <div class="work-intro"><div class="section-heading reveal"><div class="section-kicker"><span class="kicker-index">02</span><span class="kicker-line"></span>SELECTED PROJECTS</div><h2>A few things I've <em>built and explored.</em></h2><p>Eight selected projects spanning football and geospatial analytics, evidence-focused research, tested BI models, fraud-detection MLOps and collaborative AI. Open a card to see the methods, results and limitations.</p></div><a href="https://github.com/IshmitaBasu" target="_blank" rel="noopener noreferrer" class="inline-link work-github">More on GitHub ↗</a></div>
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects"><button class="filter-button active" data-filter="all" aria-pressed="true">All projects <span class="filter-count">08</span></button><button class="filter-button" data-filter="analytics" aria-pressed="false">Analytics & BI</button><button class="filter-button" data-filter="mlops" aria-pressed="false">ML & MLOps</button><button class="filter-button" data-filter="ai" aria-pressed="false">AI & Products</button></div>
       <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
       <p class="work-footnote"><span aria-hidden="true">✳</span> HerRoute is a bounded infrastructure pilot, not a safety recommendation. Retail and energy-subscription projects use synthetic data. My thesis is research-only; employer dashboards and proprietary datasets are not shared.</p>
     </div></section>
@@ -882,7 +885,7 @@ const projects = [
       "Multi-agent",
       "Evaluation"
     ],
-    "github": "https://github.com/IshmitaBasu/swarm-multi-agent-planner/tree/project-refinement-v1",
+    "github": "https://github.com/IshmitaBasu/Swarm-Planner-Agent/tree/main/swarm-calendar-planning-final",
     "problem": "Evaluate whether a decentralised approach could help solve difficult calendar-planning tasks.",
     "approach": [
       "Co-developed a five-stage Tree-of-Thought planning process.",
@@ -918,6 +921,30 @@ const projects = [
       "Evaluated effects of background noise and explored diarisation and possible extensions."
     ],
     "outcome": "A comparative study of multilingual speech recognition performance and noise robustness."
+  },
+  {
+    "id": "passiq",
+    "number": "08",
+    "title": "PassIQ · the pass that never happened",
+    "eyebrow": "Football analytics · interactive decision room",
+    "category": "analytics",
+    "visual": "passiq",
+    "description": "A football analytics project exploring the visible passing options around 2022 World Cup events. PassIQ compares recorded passes with model-estimated alternatives in an interactive Decision Room.",
+    "question": "What other passing options were visible when a player made their decision?",
+    "status": "Dec 2026 · live demo",
+    "highlight": "57,330 ranked events · 83.7% coverage",
+    "tags": ["Python", "SQL", "dbt", "DuckDB", "scikit-learn", "Streamlit", "Docker"],
+    "github": "https://github.com/IshmitaBasu/PassIQ---The-Pass-That-Never-Happened",
+    "demo": "https://passiq-decision-room.streamlit.app/?event=cc31d4b4-80a2-4914-9dc4-bc618f6efc66&utility=high_threat",
+    "problem": "A recorded pass shows the choice a player made, but it does not directly explain the other options visible at that moment. PassIQ explores those alternatives using a single StatsBomb 360 freeze frame and transparent model estimates.",
+    "approach": [
+      "Built a reproducible pipeline for pinned StatsBomb Open Data, normalising match events and 360 freeze frames into tested analytics tables.",
+      "Trained and evaluated a calibrated pass-completion model and combined completion estimates with positional expected threat to rank visible candidate locations.",
+      "Applied prespecified sensitivity checks and built a Streamlit Decision Room for inspecting rankings, uncertainty and exportable tactical illustrations.",
+      "Documented data provenance, model limitations and evaluation, with automated tests, CI and a Docker runtime."
+    ],
+    "outcome": "PassIQ ranked at least one visible option for 57,330 of 68,515 recorded passes (83.7%). The leading option remained unchanged under the specified sensitivity checks for 64.5% of ranked events.",
+    "note": "Source: StatsBomb Open Data. Alternatives are model estimates, not observed passes or claims about what would have happened. A freeze frame does not show player intent or movement; most hypothetical receivers remain anonymous. The card illustration is schematic."
   }
 ];;
 const experience = [
@@ -999,6 +1026,7 @@ const $$ = (selector) => [...document.querySelectorAll(selector)];
 const tags = (items, max = items.length) => items.slice(0,max).map(v => `<span class="tag">${html(v)}</span>`).join('');
 
 function artGraphic(visual) {
+  if (visual === 'passiq') return `<div class="passiq-graphic" aria-hidden="true"><svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#d8f2df" stroke-width="2" opacity=".7"><rect x="38" y="15" width="424" height="170" rx="2"/><path d="M250 15v170M38 65h58v70H38M462 65h-58v70h58"/><circle cx="250" cy="100" r="28"/></g><path d="M167 125L291 75" stroke="#f8f8ed" stroke-width="4"/><path d="M167 125L334 125" stroke="#f6c454" stroke-width="4" stroke-dasharray="9 7"/><g fill="#84dec1" stroke="#fff" stroke-width="2"><circle cx="167" cy="125" r="9"/><circle cx="291" cy="75" r="9"/><circle cx="334" cy="125" r="9"/></g><g fill="#ef957d" stroke="#fff" stroke-width="2"><circle cx="234" cy="83" r="9"/><circle cx="254" cy="132" r="9"/><circle cx="366" cy="80" r="9"/></g></svg></div>`;
   if (visual === 'herroute') return `<div class="herroute-graphic" aria-hidden="true"><svg viewBox="0 0 500 185" xmlns="http://www.w3.org/2000/svg" role="presentation">
     <g fill="none" stroke="#83b8b4" stroke-opacity=".24" stroke-width="3.5" stroke-linecap="round">
       <path d="M12 34H488M12 90H488M12 149H488M55 8V177M129 8V177M212 8V177M297 8V177M391 8V177M461 8V177"/>
